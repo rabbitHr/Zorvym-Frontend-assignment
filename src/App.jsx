@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useEffect } from "react";
 import Layout from "./components/layout/Layout";
+import DashboardPage from "./pages/DashboardPage";
 import useStore from "./store/use-store";
 
 function Placeholder({ title }) {
@@ -15,7 +16,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<Placeholder title="Dashboard" />} />
+          <Route index element={<DashboardPage />} />
           <Route path="transactions" element={<Placeholder title="Transactions" />} />
           <Route path="insights" element={<Placeholder title="Insights" />} />
         </Route>
