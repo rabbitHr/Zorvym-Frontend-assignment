@@ -1,16 +1,70 @@
-# React + Vite
+# FinDash — Finance Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, interactive finance dashboard built with React for tracking financial activity, exploring transactions, and understanding spending patterns.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 18** + Vite — Fast dev server and build
+- **Tailwind CSS** — Utility-first styling with CSS variables for theming
+- **shadcn/ui** — Polished, accessible UI components
+- **Recharts** — Area, donut, and bar charts for data visualization
+- **Zustand** — Lightweight state management with localStorage persistence
+- **Framer Motion** — Smooth page and component animations
+- **React Router v6** — Client-side routing
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Core
+- **Dashboard Overview** — Summary cards (Balance, Income, Expenses), balance trend chart, spending breakdown donut
+- **Transactions** — Searchable, filterable, sortable table with date, amount, category, and type
+- **Role-Based UI** — Toggle between Admin (full CRUD) and Viewer (read-only) via sidebar
+- **Insights** — Derived stats: top spending category, savings rate, average monthly expense, monthly comparison chart
+- **State Management** — Zustand store with localStorage persistence for transactions, role, and theme
 
-## Expanding the ESLint configuration
+### Enhancements
+- Dark mode with system-aware toggle
+- CSV export for transactions
+- Responsive design (mobile sheet nav, adaptive grids)
+- Framer Motion animations (staggered cards, page transitions)
+- Empty state handling
+- Data persistence across sessions via localStorage
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── ui/              # shadcn/ui primitives
+│   ├── layout/          # Sidebar, MobileNav, Layout shell
+│   ├── dashboard/       # SummaryCards, BalanceTrendChart, SpendingDonut
+│   ├── transactions/    # TransactionTable, Filters, Dialog
+│   └── insights/        # InsightCard, MonthlyComparison
+├── pages/               # DashboardPage, TransactionsPage, InsightsPage
+├── store/               # Zustand store
+├── data/                # Mock data generator
+└── lib/                 # Utilities (cn, formatCurrency, CSV export)
+```
+
+## Design Decisions
+
+- **Purple accent palette** — Inspired by Monarch Money / Mercury. Professional yet distinctive.
+- **Card-based layout** — Each data section is self-contained for scannability.
+- **Zustand over Redux** — Minimal boilerplate for this scope. Single store with persist middleware.
+- **Mock data generator** — Randomized but realistic transactions across 6 months for demo purposes.
+- **Role simulation** — Simple dropdown toggle. Admin/Viewer conditional rendering without auth overhead.
