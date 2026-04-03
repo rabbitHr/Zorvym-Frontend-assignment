@@ -3,11 +3,8 @@ import { useEffect } from "react";
 import Layout from "./components/layout/Layout";
 import DashboardPage from "./pages/DashboardPage";
 import TransactionsPage from "./pages/TransactionsPage";
+import InsightsPage from "./pages/InsightsPage";
 import useStore from "./store/use-store";
-
-function Placeholder({ title }) {
-  return <h2 className="text-2xl font-bold">{title}</h2>;
-}
 
 export default function App() {
   const initTheme = useStore((s) => s.initTheme);
@@ -19,7 +16,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<DashboardPage />} />
           <Route path="transactions" element={<TransactionsPage />} />
-          <Route path="insights" element={<Placeholder title="Insights" />} />
+          <Route path="insights" element={<InsightsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
