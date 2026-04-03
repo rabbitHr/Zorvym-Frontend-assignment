@@ -1,18 +1,25 @@
-import { BrowserRouter } from "react-router-dom";
-import useStore from "./store/use-store";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useEffect } from "react";
+import Layout from "./components/layout/Layout";
+import useStore from "./store/use-store";
+
+function Placeholder({ title }) {
+  return <h2 className="text-2xl font-bold">{title}</h2>;
+}
 
 export default function App() {
-  const transactions = useStore((s) => s.transactions);
   const initTheme = useStore((s) => s.initTheme);
-
   useEffect(() => { initTheme(); }, [initTheme]);
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-background text-foreground">
-        <h1 className="text-2xl p-8">Finance Dashboard — {transactions.length} transactions loaded</h1>
-      </div>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Placeholder title="Dashboard" />} />
+          <Route path="transactions" element={<Placeholder title="Transactions" />} />
+          <Route path="insights" element={<Placeholder title="Insights" />} />
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }
