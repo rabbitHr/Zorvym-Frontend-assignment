@@ -68,3 +68,4 @@ src/
 - **Zustand over Redux** — Minimal boilerplate for this scope. Single store with persist middleware.
 - **Mock data generator** — Randomized but realistic transactions across 6 months for demo purposes.
 - **Role simulation** — Simple dropdown toggle. Admin/Viewer conditional rendering without auth overhead.
+# Zorvym-Frontend-assignment
